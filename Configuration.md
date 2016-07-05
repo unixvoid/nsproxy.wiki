@@ -1,4 +1,4 @@
-nsproxy uses gcfg (INI-style config files for go structs).
+Nsproxy uses **gcfg** (INI-style config files for go structs).
 
 ```
 [server]
