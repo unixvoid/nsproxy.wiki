@@ -2,7 +2,7 @@ Nsproxy uses **gcfg** (INI-style config files for go structs).
 
 ```
 [server]
-	port				= 8053
+	port				= 53
 	loglevel			= "cluster"
 
 [clustermanager]
