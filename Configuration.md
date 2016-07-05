@@ -1,4 +1,29 @@
-nsproxy uses gcfg (INI-style config files for go structs). The config uses some pretty sane defauls but the following fields are configurable:
+nsproxy uses gcfg (INI-style config files for go structs).
+
+```
+[server]
+	port				= 8053
+	loglevel			= "cluster"
+
+[clustermanager]
+	useclustermanager	= true
+	port				= 8080
+	pingfreq			= 4
+	clientpingtype		= "port"
+	connectiondrain		= 10
+
+[dns]
+	ttl					= 60
+
+[upstreamdns]
+	server				= "8.8.8.8:53"
+
+[redis]
+	host				= "localhost:6379"
+	password			= ""
+```
+
+The config uses some pretty sane defauls but the following fields are configurable:
 
 - `[server]`
   - `port:`  the port the main DNS server listens on.  
