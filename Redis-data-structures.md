@@ -27,3 +27,11 @@ This is designed to help the user understand what is going on inside of redis at
   - type: redis set  
   - content: a, aaaa, cname entry  
   - example `dns:a:unixvoid.com.` 192.168.1.80  
+- `weight:<cluster_name>:<host_name>` This the entry that holds the master weight of the box for load balancing 
+  - type: redis key  
+  - content: the weight the box (defaults to 1)  
+  - example `weight:testapp:4146b6ec7810` 5  
+- `cweight:<cluster_name>:<host_name>` This the entry that holds the current weight of the box for load balancing. This field is volitile 
+  - type: redis key  
+  - content: the current weight the box  
+  - example `cweight:testapp:4146b6ec7810` 3  
