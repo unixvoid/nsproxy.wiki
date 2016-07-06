@@ -11,6 +11,8 @@ proxy/loadbalancer
   - `domain` : domain name, this will be fully qualified by nsproxy if it is not already
   - `value` : the entry value {ip4 address for 'a', ipv6 address for 'aaaa', aname for 'aname'}
   - example: `curl -d dnstype=CNAME -d domain=bitnuke.io -d value=turbo.lb.bitnuke.io localhost:8080/dns`
+- `/dns` : `GET`: endpoint for retrieving all custom dns entries in the db
+  - example: `curl localhost:8080/dns`
 - `/dns/rm` : `POST` : endpoint to remove a DNS entry from the db
   - `dnstype` : (optional) dns request to remove {a, aaaa, cname}. If not set, will remove all three from the db for the domain
   - `domain` : the domain to remove entry for
@@ -22,6 +24,10 @@ proxy/loadbalancer
   - `cluster` : cluster name that the host belongs to
   - `host` : hostname to get the ip of
   - example: `curl -d cluster=smartos -d host=test1 localhost:8080/hostspec`
+- `/dnsspec` : `POST` : get the ip of a specific custom DNS entry
+  - `dnstype` : the dnstype of the entry, default is 'A' if not set  
+  - `domain` : domain name of the entry to return  
+  - example: `curl -d dnstype=cname -d domain=google.com localhost:8080/dnsspec`
 - `/hosts` : `GET` : get a list of all live hosts (in the format <cluster>:<host>)
   - example: `curl localhost:8080/hosts`
 - `/clusters` : `GET` : get a list of all live clusters
