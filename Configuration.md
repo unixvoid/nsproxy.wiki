@@ -23,7 +23,7 @@ Nsproxy uses **gcfg** (INI-style config files for go structs).
 	password			= ""
 ```
 
-The config uses some pretty sane defauls but the following fields are configurable:
+The config uses some pretty sane defaults but the following fields are configurable:
 
 - `[server]`
   - `port:`  the port the main DNS server listens on.  
