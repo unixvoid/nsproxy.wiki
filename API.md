@@ -1,5 +1,6 @@
 Nsproxy exposes an api for easy access to data and creating DNS records.  The following is the specification for endpoints and their protocols.  
 - `/<registered_id>` : `GET` : endpoint for getting a registered id's content.  
+  - example: `curl localhost:8080/unixvoid`
 - `/` : `POST` : endpoint for registering hosts to the dns loadbalancer.  
   - `hostname` : hostname of the box
   - `cluster` : cluster the host is associated with
