@@ -15,6 +15,10 @@ This is designed to help the user understand what is going on inside of redis at
   - type: redis unordered set (list)
   - content: cluster hosts
   - example `list:cluster:coreos` {nginx, cApp, configServer}
+- `state:cluster:<cluster_name>` This is a statefile for any draining host. When a host begins draining it adds itself the the state entry so a single box is not entered twice.
+  - type: redis unordered set (list)
+  - content: draining cluster ip:port
+  - example `state:cluster:coreos` {192.168.1.9:8080, 192.168.1.8:4410}
 - `index:master` This a persistent index that hold a list of all clusters (this persists across nsproxy reboots)
   - type: redis set
   - content: clusters
