@@ -4,7 +4,8 @@ Nsproxy exposes an api for easy access to data and creating DNS records.  The fo
 - `/` : `POST` : endpoint for registering hosts to the dns loadbalancer.  
   - `hostname` : hostname of the box
   - `cluster` : cluster the host is associated with
-  - `ip` : (optional) the ip the box is on, you only need to set this if the client is behind a 
+  - `port` : port to health check on  
+  - `ip` : (optional) the ip the box is on, you only need to set this if the client is behind a firewall  
   - `weight` : (optional) the weight of the box (for load balancing). This field defaults to '1'. This is how many load balance hits the box will receive in a row before continuing to the next live host 
 proxy/loadbalancer
   - example: `curl -d hostname=$1 -d cluster=smartos 192.168.2.201:8080`
